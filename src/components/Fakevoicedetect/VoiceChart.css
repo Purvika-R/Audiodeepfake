@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap');
+
+.vc-root {
+  font-family: 'Rajdhani', sans-serif;
+  background: #0b0b16;
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: 22px;
+  margin-top: 28px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.vc-root::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 3px,
+    rgba(255,255,255,0.01) 3px, rgba(255,255,255,0.01) 4px
+  );
+  pointer-events: none;
+}
+
+.vc-show { opacity: 1; transform: translateY(0); }
+
+/* Header */
+.vc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  position: relative;
+  z-index: 1;
+}
+.vc-hdr-left { display: flex; flex-direction: column; gap: 4px; }
+.vc-sys {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.12em;
+}
+.vc-sub {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: rgba(255,255,255,0.22);
+  letter-spacing: 0.08em;
+}
+
+/* Badge */
+.vc-badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  border: 1px solid;
+  white-space: nowrap;
+}
+.vc-real { color: #00e5a0; border-color: rgba(0,229,160,0.3); background: rgba(0,229,160,0.06); }
+.vc-fake { color: #ff3b4e; border-color: rgba(255,59,78,0.3);  background: rgba(255,59,78,0.06); }
+.vc-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: currentColor;
+  animation: vc-pulse 1.8s infinite;
+  flex-shrink: 0;
+}
+@keyframes vc-pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.35; transform: scale(0.65); }
+}
+
+/* Grid */
+.vc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Cards */
+.vc-card {
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 8px;
+  padding: 16px;
+  transition: border-color 0.3s;
+}
+.vc-card:hover { border-color: rgba(255,255,255,0.13); }
+
+.vc-wave-card, .vc-mfcc-card { grid-column: span 2; }
+
+.vc-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.vc-card-lbl {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.14em;
+  display: block;
+  margin-bottom: 12px;
+}
+.vc-badge-sm {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  color: rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.04);
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+
+/* Donut */
+.vc-donut-card { display: flex; flex-direction: column; align-items: center; }
+.vc-donut-svg  { width: 180px; height: 180px; }
+
+.vc-legend { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 8px; }
+.vc-leg-item { display: flex; align-items: center; gap: 8px; }
+.vc-leg-dot  { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.vc-leg-lbl  { flex: 1; font-size: 13px; color: rgba(255,255,255,0.6); }
+.vc-leg-val  { font-family: 'Share Tech Mono', monospace; font-size: 13px; font-weight: 700; }
+
+/* Bars */
+.vc-bars-card { display: flex; flex-direction: column; gap: 14px; }
+.vc-bar-group  { display: flex; flex-direction: column; gap: 6px; }
+.vc-bar-label  {
+  display: flex; justify-content: space-between;
+  font-size: 13px; color: rgba(255,255,255,0.7); font-weight: 600;
+}
+.vc-track {
+  height: 8px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.vc-fill { height: 100%; border-radius: 4px; }
+
+/* Threat */
+.vc-threat { display: flex; flex-direction: column; gap: 7px; padding-top: 4px; }
+.vc-threat-lbl {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px; color: rgba(255,255,255,0.28); letter-spacing: 0.14em;
+}
+.vc-threat-bars { display: flex; gap: 6px; }
+.vc-tb { width: 34px; height: 8px; border-radius: 2px; transition: background 0.4s ease; }
+.vc-threat-val {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+}
+
+/* Meta */
+.vc-meta { display: flex; gap: 16px; flex-wrap: wrap; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.06); }
+.vc-meta-item { display: flex; flex-direction: column; gap: 2px; }
+.vc-mk { font-family: 'Share Tech Mono', monospace; font-size: 9px; color: rgba(255,255,255,0.22); letter-spacing: 0.12em; }
+.vc-mv { font-family: 'Share Tech Mono', monospace; font-size: 12px; color: rgba(255,255,255,0.7); letter-spacing: 0.06em; }
+
+/* Canvas */
+.vc-canvas { width: 100%; height: auto; border-radius: 4px; display: block; }
+.vc-mfcc-px { image-rendering: pixelated; }
+
+/* MFCC axis */
+.vc-axis { display: flex; justify-content: space-between; padding: 5px 0 0; }
+.vc-axis-lbl {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px; color: rgba(255,255,255,0.22); flex: 1; text-align: center;
+}
+
+/* Alert */
+.vc-alert {
+  display: flex; align-items: center; gap: 14px;
+  margin-top: 14px; padding: 14px 18px;
+  background: rgba(255,59,78,0.07);
+  border: 1px solid rgba(255,59,78,0.28);
+  border-radius: 8px;
+  animation: vc-alertin 0.4s ease 0.25s both;
+  position: relative; z-index: 1;
+}
+@keyframes vc-alertin {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.vc-alert-icon { font-size: 22px; flex-shrink: 0; }
+.vc-alert-body { display: flex; flex-direction: column; gap: 3px; }
+.vc-alert-body strong {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px; color: #ff3b4e; letter-spacing: 0.1em;
+}
+.vc-alert-body span { font-size: 13px; color: rgba(255,255,255,0.5); }
+
+/* Responsive */
+@media (max-width: 600px) {
+  .vc-grid { grid-template-columns: 1fr; }
+  .vc-wave-card, .vc-mfcc-card { grid-column: span 1; }
+  .vc-header { flex-direction: column; gap: 10px; }
+}
